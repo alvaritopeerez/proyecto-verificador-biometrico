@@ -35,6 +35,13 @@ uv run python src/comprobar_entorno.py      # cámara, micrófono y modelos, pas
 uv run python src/main.py
 ```
 
+Si `uv pip install` falla en Windows con «Failed to hardlink files» o «La operación de nube no se puede realizar» (pasa cuando la caché de uv o el proyecto están en OneDrive), hay que decirle a uv que copie los archivos en vez de enlazarlos y repetir la instalación:
+
+```powershell
+$env:UV_LINK_MODE = "copy"
+uv pip install -r requirements.txt
+```
+
 La primera vez que arranca, la aplicación descarga Whisper `small` (~480 MB) y ECAPA (~80 MB) de Hugging Face, igual que en la práctica 5. Mientras tanto la ventana funciona y en la barra de arriba pone «cargando modelos de voz…». Después ya no hace falta internet.
 
 Para usar GPU hace falta otra versión de `torch`, porque la que instala pip en Windows es solo CPU. Con una NVIDIA se puede instalar la versión CUDA con `uv pip install -r requirements.txt --torch-backend auto`. La aplicación usa la GPU sola si la encuentra (`dispositivo = "auto"` en `config.toml`). Todo funciona también en CPU; ver los tiempos medidos en la memoria.
