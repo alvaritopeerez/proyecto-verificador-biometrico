@@ -1,4 +1,4 @@
-Aquí van los modelos de visión. Se descargan con:
+Modelos de visión que usa el proyecto. Vienen incluidos en el repositorio; si faltara alguno, se puede volver a descargar con:
 
     python src/descargar_modelos.py
 

@@ -30,7 +30,7 @@ Instalar uv (https://docs.astral.sh/uv/getting-started/installation/) y, desde l
 ```bash
 uv venv --python 3.12
 uv pip install -r requirements.txt
-uv run python src/descargar_modelos.py      # modelos de visión (~42 MB) a models/
+uv run python src/descargar_modelos.py      # solo si faltan los modelos de visión de models/
 uv run python src/comprobar_entorno.py      # cámara, micrófono y modelos, paso a paso
 uv run python src/main.py
 ```
@@ -47,7 +47,7 @@ Como en la práctica 3, la ruta del proyecto no debería tener caracteres no ASC
 python -m venv .venv
 .venv\Scripts\activate            # en Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python src/descargar_modelos.py
+python src/descargar_modelos.py       # solo si faltan los modelos
 python src/main.py
 ```
 
@@ -136,11 +136,11 @@ src/
 ├── comprobar_entorno.py
 └── evaluar.py
 tests/                   63 tests (unittest)
-docs/memoria.docx        Memoria del proyecto
+docs/memoria.docx/.pdf   Memoria del proyecto
 docs/diagramas/          Casos de uso, flujo, secuencia y estados (Mermaid y PNG)
 docs/mockups/            Bocetos de las pantallas, hechos a mano
 docs/evaluacion/         Guion, consentimiento, observaciones de las sesiones, protocolo de ataques
-models/                  Modelos de visión (se descargan)
+models/                  Modelos de visión (YuNet, SFace y Face Landmarker, ~42 MB)
 data/                    Perfiles de usuario (no se sube al repositorio)
 logs/                    Registro de intentos (no se sube)
 resultados/              Informes generados por evaluar.py y comprobar_entorno.py

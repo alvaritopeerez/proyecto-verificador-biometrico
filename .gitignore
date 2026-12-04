@@ -4,8 +4,6 @@ __pycache__/
 # Datos biométricos y registros: nunca al repositorio
 data/
 logs/
-# Modelos descargados (python src/descargar_modelos.py)
-models/*.onnx
-models/*.task
+# Descargas a medias de descargar_modelos.py
 models/*.part
 resultados/entorno.json
