@@ -35,7 +35,7 @@ uv run python src/comprobar_entorno.py      # cámara, micrófono y modelos, pas
 uv run python src/main.py
 ```
 
-Si `uv pip install` falla en Windows con «Failed to hardlink files» o «La operación de nube no se puede realizar» (pasa cuando la caché de uv o el proyecto están en OneDrive), hay que decirle a uv que copie los archivos en vez de enlazarlos y repetir la instalación:
+El archivo `uv.toml` hace que uv copie los paquetes en vez de enlazarlos, porque en Windows con OneDrive los enlaces fallan («Failed to hardlink files» o «La operación de nube no se puede realizar»). Si aun así aparece ese error, se puede forzar desde la terminal y repetir la instalación:
 
 ```powershell
 $env:UV_LINK_MODE = "copy"
@@ -121,6 +121,7 @@ uv run python -m unittest discover -s tests -v
 
 ```
 config.toml              Umbrales y parámetros (todo lo ajustable sin tocar código)
+uv.toml                  Configuración de uv (copiar en vez de enlazar paquetes)
 src/
 ├── main.py              Arranque y opciones
 ├── app.py               Máquina de estados de la interfaz y dibujado de cada pantalla

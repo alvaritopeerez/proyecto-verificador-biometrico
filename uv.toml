@@ -1,0 +1,3 @@
+# uv copia los paquetes en vez de enlazarlos. En Windows, con OneDrive, los
+# enlaces fallan («La operación de nube no se puede realizar...»).
+link-mode = "copy"
