@@ -12,7 +12,7 @@ Sistema de acceso que comprueba que quien está delante de la cámara es la pers
 
 Es lo que vamos a enseñar en la exposición. Funciona de principio a fin sin tocar nada:
 
-1. `python src/main.py` y en el menú, `1` (registrar).
+1. `uv run python src/main.py` (después de instalar, sección 2) y en el menú, `1` (registrar).
 2. Escribir el nombre, Enter, leer el aviso de datos y pulsar `S`.
 3. Registro de la cara: 5 fotos siguiendo las indicaciones (de frente, girando un poco a cada lado, barbilla arriba, de frente). Cada foto se toma sola cuando la postura se mantiene 0,6 s.
 4. Registro de la voz: 3 frases. `Espacio`, leer, y la grabación se para sola.
@@ -20,16 +20,29 @@ Es lo que vamos a enseñar en la exposición. Funciona de principio a fin sin to
 6. Cuenta atrás de 3 s mirando al centro, seguir el punto amarillo con la cabeza (unos 6 s) y leer la frase que aparece.
 7. Pantalla de resultado con cada comprobación (cara, prueba de vida, frase, boca y voz, voz) y la decisión.
 8. Para enseñar los límites: repetir la verificación con una foto del usuario en el móvil delante de la cámara. Se deniega por la prueba de vida.
+9. Borrado: `Enter` para volver al menú, `3`, elegir el usuario y verificarse otra vez. Si se intenta con `X` (sin voz), sale «Acceso limitado» y no deja borrar; con `Espacio` se repite con la voz y, tras confirmar con `S`, el usuario se borra.
 
 ## 2. Instalación
 
+### Descargar el proyecto
+
+Con git, en una carpeta con una ruta corta y sin tildes (por ejemplo `C:\`):
+
+```bash
+git clone https://github.com/alvaritopeerez/proyecto-verificador-biometrico
+cd proyecto-verificador-biometrico
+```
+
+Sin git, en la página del repositorio: Code → Download ZIP, y descomprimirlo. Los modelos de visión ya vienen en `models/`.
+
 ### Windows con uv (lo que hemos usado nosotros)
 
-Instalar uv (https://docs.astral.sh/uv/getting-started/installation/) y, desde la carpeta del proyecto:
+Instalar uv (https://docs.astral.sh/uv/getting-started/installation/) y, desde la carpeta del proyecto (en una terminal de PowerShell o la de VS Code):
 
 ```bash
 uv venv --python 3.12
 uv pip install -r requirements.txt
+uv run python -m unittest discover -s tests # 65 tests, no hace falta cámara
 uv run python src/descargar_modelos.py      # solo si faltan los modelos de visión de models/
 uv run python src/comprobar_entorno.py      # cámara, micrófono y modelos, paso a paso
 uv run python src/main.py
