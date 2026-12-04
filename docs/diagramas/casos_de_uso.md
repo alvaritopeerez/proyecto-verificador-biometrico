@@ -6,8 +6,8 @@ cada caso con sus precondiciones y flujos alternativos.
 
 ```mermaid
 flowchart LR
-    U(["👤 Usuario"])
-    A(["🕵️ Atacante"])
+    U(["Usuario"])
+    A(["Atacante"])
     CU1([CU1 Registrarse])
     CU2([CU2 Verificar identidad])
     CU3([CU3 Borrar mis datos])
