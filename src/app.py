@@ -633,7 +633,14 @@ class App:
             })
         granted = decision.outcome in (fusion.CONCEDIDO, fusion.CONCEDIDO_LIMITADO)
         beep("ok" if granted else "error", self.sounds)
-        if granted and self.intent and self.intent["slug"] == profile.slug:
+        # Borrar o sustituir un usuario que tiene voz registrada pide la verificación completa:
+        # el acceso limitado (solo cara) no basta. Quien se registró sin voz lo hace con la cara.
+        needs_voice = (self.intent is not None and decision.outcome == fusion.CONCEDIDO_LIMITADO
+                       and profile.has_voice)
+        if needs_voice:
+            decision.advice = ("Para borrar o sustituir tus datos tienes que verificarte también con la voz: "
+                               "repítelo sin pulsar X")
+        if granted and not needs_voice and self.intent and self.intent["slug"] == profile.slug:
             intent = self.intent
             if intent["accion"] == "borrar":
                 self.go(DEL_CONFIRM, slug=profile.slug, name=profile.name)
@@ -642,7 +649,8 @@ class App:
             self.intent = intent if intent["accion"] == "sustituir" else None
             self.notify("Identidad comprobada")
             return
-        self.go(V_RESULT, profile=profile, decision=decision, voice=voice, motion=motion, t_analysis=t_analysis)
+        self.go(V_RESULT, profile=profile, decision=decision, voice=voice, motion=motion, t_analysis=t_analysis,
+                needs_voice=needs_voice)
         self.say(decision.reason + ". " + decision.advice, force=True)
 
     def _register_attempt(self, profile, decision):
@@ -659,7 +667,7 @@ class App:
         d = self.d
         if key in K_ENTER or key == K_ESC:
             self.go(MENU)
-        elif key == K_SPACE and d["decision"].outcome in (fusion.REPETIR, fusion.DENEGADO):
+        elif key == K_SPACE and (d["decision"].outcome in (fusion.REPETIR, fusion.DENEGADO) or d.get("needs_voice")):
             self._start_verification(d["profile"])
 
     def _st_bloqueo(self, key, new_frame):
@@ -1013,7 +1021,9 @@ class App:
         voice = d.get("voice") or {}
         if voice.get("transcript"):
             p.paragraph((130, y + 6), f"Se ha entendido: «{voice['transcript']}»", 20, self.W - 260, th.muted)
-        if dec.outcome in (fusion.REPETIR, fusion.DENEGADO):
+        if d.get("needs_voice"):
+            hint = "Espacio para repetirlo con la voz · Enter para volver al menú"
+        elif dec.outcome in (fusion.REPETIR, fusion.DENEGADO):
             used = self.attempts.get(d["profile"].slug, 0)
             hint = (f"Espacio para intentarlo otra vez (llevas {used} de {self.cfg.general.max_intentos}) · "
                     "Enter para volver al menú") if used else "Demasiados intentos: espera un minuto · Enter para volver"

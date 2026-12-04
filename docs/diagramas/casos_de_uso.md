@@ -30,7 +30,7 @@ flowchart LR
 - **Precondición:** cámara funcionando. Micrófono opcional.
 - **Flujo principal:** nombre → aviso de datos y consentimiento → 5 fotos guiadas (frente, izquierda, derecha, arriba, frente) → 3 frases leídas → perfil guardado.
 - **Alternativos:**
-  - El nombre ya existe → para sustituirlo hay que verificarse antes como ese usuario.
+  - El nombre ya existe → para sustituirlo hay que verificarse antes como ese usuario (con la voz, si la tiene registrada).
   - La cara ya está registrada con otro nombre → no se crea el perfil.
   - Mala calidad de imagen (poca luz, borrosa, lejos) → no se toma la foto y se dice por qué.
   - Más de una cara → no se toma la foto.
@@ -54,6 +54,7 @@ flowchart LR
 
 - Elegir usuario → verificarse como él (mismo reto que CU2) → confirmar con `S` → se borra su carpeta (embeddings y metadatos).
 - Si la verificación falla, no se borra nada.
+- Si el usuario tiene voz registrada, hace falta la verificación completa: el acceso limitado sin voz no sirve para borrar ni para sustituir. Quien se registró sin voz lo hace solo con la cara.
 
 ## CU4 Ajustar accesibilidad
 

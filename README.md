@@ -81,7 +81,7 @@ En Linux, `sounddevice` necesita PortAudio (`sudo apt install libportaudio2`) y 
 | Resultado | `Espacio` reintentar · `Enter` menú |
 | En cualquier momento | `+`/`-` tamaño del texto · `C` alto contraste · `H` instrucciones habladas · `Esc` volver |
 
-Tras 3 intentos fallidos con el mismo usuario se bloquea 60 s. Para borrar un usuario, o para registrar otra vez a alguien con el mismo nombre, hay que verificarse antes como esa persona. Y no se puede registrar una cara que ya está dada de alta con otro nombre.
+Tras 3 intentos fallidos con el mismo usuario se bloquea 60 s. Para borrar un usuario, o para registrar otra vez a alguien con el mismo nombre, hay que verificarse antes como esa persona, con la voz si la tiene registrada (el acceso limitado sin voz no basta). Y no se puede registrar una cara que ya está dada de alta con otro nombre.
 
 ## 4. Cómo decide
 
@@ -115,7 +115,7 @@ El protocolo está en `docs/evaluacion/protocolo_ataques.md`. Los materiales de 
 uv run python -m unittest discover -s tests -v
 ```
 
-63 tests que no necesitan cámara, micrófono ni modelos: prueba de vida con señales sintéticas (incluido un vídeo que sigue otra trayectoria), política de fusión caso a caso, perfiles, informe de evaluación y el recorrido completo de la aplicación con hardware y modelos simulados (registro, verificación correcta, foto, otra persona, audio que no dice la frase, voz que sale de un altavoz, bloqueo, borrado y sustitución de usuarios, registro duplicado).
+65 tests que no necesitan cámara, micrófono ni modelos: prueba de vida con señales sintéticas (incluido un vídeo que sigue otra trayectoria), política de fusión caso a caso, perfiles, informe de evaluación y el recorrido completo de la aplicación con hardware y modelos simulados (registro, verificación correcta, foto, otra persona, audio que no dice la frase, voz que sale de un altavoz, bloqueo, borrado y sustitución de usuarios, borrado sin voz, registro duplicado).
 
 ## 7. Estructura
 
@@ -143,7 +143,7 @@ src/
 ├── descargar_modelos.py
 ├── comprobar_entorno.py
 └── evaluar.py
-tests/                   63 tests (unittest)
+tests/                   65 tests (unittest)
 docs/memoria.docx/.pdf   Memoria del proyecto
 docs/diagramas/          Casos de uso, flujo, secuencia y estados (Mermaid y PNG)
 docs/mockups/            Bocetos de las pantallas, hechos a mano

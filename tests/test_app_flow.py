@@ -293,6 +293,49 @@ class TestAppFlow(unittest.TestCase):
         self.assertEqual(storage.list_profiles(), [])
         a.close()
 
+    def test_delete_needs_voice_if_registered_with_voice(self):
+        import storage
+        person = Person()
+        a, clock, recs = build(person, self.tmp.name)
+        self.enroll(a, clock, recs)
+        a.step(ord("3"))
+        a.step(ENTER)
+        self.assertEqual(a.state, app_mod.V_PREP)
+        a.step(ord("x"))                    # intenta borrar solo con la cara
+        a.step(SPACE)
+        self.assertTrue(run_until(a, clock, recs, lambda s: s in (app_mod.V_RESULT, app_mod.DEL_CONFIRM)))
+        self.assertEqual(a.state, app_mod.V_RESULT)
+        self.assertEqual(a.d["decision"].outcome, fusion.CONCEDIDO_LIMITADO)
+        self.assertIn("voz", a.d["decision"].advice)
+        self.assertEqual(len(storage.list_profiles()), 1)
+        a.step(SPACE)                       # lo repite con la voz
+        self.assertEqual(a.state, app_mod.V_PREP)
+        a.step(SPACE)
+        self.assertTrue(run_until(a, clock, recs, lambda s: s == app_mod.DEL_CONFIRM))
+        a.step(ord("s"))
+        self.assertEqual(storage.list_profiles(), [])
+        a.close()
+
+    def test_delete_with_face_only_if_registered_without_voice(self):
+        import storage
+        person = Person()
+        a, clock, recs = build(person, self.tmp.name)
+        a.step(ord("1"))
+        for ch in "Ana":
+            a.step(ord(ch))
+        a.step(ENTER)
+        a.step(ord("x"))                    # registro sin voz
+        a.step(ord("s"))
+        self.assertTrue(run_until(a, clock, recs, lambda s: s == app_mod.ENR_DONE))
+        a.step(ENTER)
+        a.step(ord("3"))
+        a.step(ENTER)
+        a.step(SPACE)
+        self.assertTrue(run_until(a, clock, recs, lambda s: s == app_mod.DEL_CONFIRM))
+        a.step(ord("s"))
+        self.assertEqual(storage.list_profiles(), [])
+        a.close()
+
     def test_other_person_cannot_delete(self):
         import storage
         person = Person()
