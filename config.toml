@@ -1,0 +1,76 @@
+# Configuración del verificador biométrico.
+# Todo lo que se puede ajustar sin tocar el código está aquí. Si se borra una
+# clave, se usa el valor por defecto de src/config.py.
+
+[general]
+idioma = "es"
+# "auto" usa la GPU (CUDA) si torch la encuentra; "cpu" la fuerza.
+dispositivo = "auto"
+max_intentos = 3            # intentos de verificación antes del bloqueo
+bloqueo_segundos = 60
+
+[camara]
+indice = 0
+ancho = 1280
+alto = 720
+
+[ventana]
+ancho = 1280
+alto = 720
+escala_texto = 1.0          # se cambia en la app con + y -
+alto_contraste = false      # se cambia en la app con C
+voz_instrucciones = false   # instrucciones habladas (pyttsx3); en la app con H
+sonidos = true              # pitidos de acierto y error (solo Windows)
+
+[cara]
+# Detector YuNet + reconocedor SFace (OpenCV Zoo)
+umbral_identidad = 0.363    # coseno de SFace; 0.363 es el recomendado por OpenCV
+muestras_registro = 5
+intervalo_muestra_s = 0.30  # cada cuánto se saca un embedding durante el reto
+ancho_minimo = 0.12         # ancho mínimo de la cara respecto a la imagen (0,18 saltaba a la distancia normal de un portátil)
+brillo_minimo = 60
+brillo_maximo = 210
+nitidez_minima = 40.0       # varianza del laplaciano en el recorte de la cara
+caida_maxima = 0.10         # si una muestra cae más de esto bajo el umbral: posible cambio de cara
+
+[voz]
+umbral_identidad = 0.45     # coseno ECAPA con el modelo de alta (ver memoria, sección 3.5)
+frases_registro = 3
+whisper_modelo = "small"
+whisper_beam = 1            # 1 = búsqueda voraz: frase corta, casi igual de precisa y bastante más rápida que 5
+wer_maximo = 0.25           # en la verificación
+wer_maximo_registro = 0.35
+snr_minima = 12.0           # dB; por debajo se pide repetir en un sitio más tranquilo
+voz_minima_s = 1.2          # segundos con voz como mínimo
+grabacion_maxima_s = 8.0
+silencio_final_s = 1.2      # se para de grabar tras este silencio (si ya se ha hablado)
+frecuencia = 16000
+
+[vivacidad]
+# Reto de trayectoria: un punto recorre puntos aleatorios y hay que seguirlo con la cabeza
+puntos_trayectoria = 5
+duracion_segmento_s = 1.0
+espera_inicial_s = 1.0
+correlacion_minima = 0.65
+correlacion_eje_minima = 0.50 # además, cada eje por separado
+segmentos_minimos = 0.8     # fracción de tramos en los que el giro va en la dirección correcta
+movimiento_minimo = 0.03    # desviación típica mínima del giro de cabeza (una foto apenas se mueve)
+retardo_maximo_s = 0.6      # retardo de reacción que se tolera
+cobertura_minima = 0.7      # fracción de frames con cara durante el reto
+ganancia_x = 1.6            # del giro de cabeza al puntero que se ve en pantalla
+ganancia_y = 2.4
+# Reto alternativo (accesibilidad): parpadear N veces
+parpadeo_ventana_s = 7.0
+parpadeo_cerrado = 0.5
+parpadeo_abierto = 0.3
+# Sincronía labios-voz
+sincronia_minima = 0.70        # AUC boca abierta con voz frente a sin voz
+sincronia_fallo = 0.35         # por debajo: la boca no acompaña a la voz (0,5 = azar). Era 0,55: ver memoria, 4.2
+sincronia_movimiento_minimo = 0.03 # amplitud mínima de jawOpen mientras se lee; por debajo, la boca está quieta
+sincronia_desfase_s = 0.05     # retraso típico del vídeo respecto al audio
+
+[fusion]
+peso_cara = 0.6
+peso_voz = 0.4
+snr_baja = 15.0             # con menos SNR, un fallo de voz se atribuye al ruido
+margen_solo_cara = 0.10     # en modo degradado (sin micrófono) se exige este extra a la cara

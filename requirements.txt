@@ -1,0 +1,19 @@
+# Python 3.12. torch, speechbrain y faster-whisper van en las mismas versiones que en la
+# práctica 5 (av pasa a 18.1.1 porque la 18.1.0 se retiró de PyPI).
+# Visión
+mediapipe==0.10.32
+opencv-contrib-python==4.11.0.86
+numpy==2.5.4
+pillow>=10.1
+# Audio y voz
+sounddevice>=0.4.6
+torch==2.15.0
+torchaudio==2.11.1
+torchcodec==0.17.0
+speechbrain==1.1.2
+faster-whisper==1.2.1
+av==18.1.1
+soundfile==0.14.0
+# Opcionales: instrucciones habladas (Windows SAPI5) y gráficas de la evaluación
+pyttsx3>=2.90
+matplotlib>=3.8

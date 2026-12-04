@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# Datos biométricos y registros: nunca al repositorio
+data/
+logs/
+# Modelos descargados (python src/descargar_modelos.py)
+models/*.onnx
+models/*.task
+models/*.part
+resultados/entorno.json
