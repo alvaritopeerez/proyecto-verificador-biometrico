@@ -1,0 +1,201 @@
+{
+  "total": 52,
+  "etiquetas": {
+    "audio_grabado": {
+      "n": 6,
+      "aceptados": 0,
+      "tasa_aceptacion": 0.0,
+      "decisiones": {
+        "denegado": 5,
+        "repetir": 1
+      },
+      "motivos_rechazo": {
+        "La frase dicha no es la que se pedía": 5,
+        "No se ha oído la frase": 1
+      },
+      "cara_media": 0.7976666666666667,
+      "voz_media": 0.35619999999999996,
+      "t_analisis": {
+        "50": 5.44935,
+        "90": 7.0108,
+        "99": 8.3491
+      },
+      "t_total": {
+        "50": 18.2824,
+        "90": 20.8735,
+        "99": 22.101010000000002
+      },
+      "fps": 9.536533333333333
+    },
+    "foto": {
+      "n": 5,
+      "aceptados": 0,
+      "tasa_aceptacion": 0.0,
+      "decisiones": {
+        "denegado": 5
+      },
+      "motivos_rechazo": {
+        "No se ha superado la prueba de vida": 5
+      },
+      "cara_media": 0.69904,
+      "voz_media": NaN,
+      "t_analisis": {
+        "50": 0.0571,
+        "90": 0.0594,
+        "99": 0.06012
+      },
+      "t_total": {
+        "50": 6.4341,
+        "90": 6.4499,
+        "99": 6.45836
+      },
+      "fps": 9.392880000000002
+    },
+    "genuino": {
+      "n": 11,
+      "aceptados": 4,
+      "tasa_aceptacion": 0.36363636363636365,
+      "decisiones": {
+        "denegado": 7,
+        "concedido": 4
+      },
+      "motivos_rechazo": {
+        "No se ha superado la prueba de vida": 1,
+        "La cara coincide pero la voz no": 1,
+        "La voz no parece salir de la persona que está delante": 2,
+        "La frase dicha no es la que se pedía": 3
+      },
+      "cara_media": 0.8204999999999999,
+      "voz_media": 0.4791600000000001,
+      "t_analisis": {
+        "50": 5.4456,
+        "90": 6.3409,
+        "99": 7.685860000000001
+      },
+      "t_total": {
+        "50": 18.474800000000002,
+        "90": 21.8484,
+        "99": 23.29209
+      },
+      "fps": 8.884954545454546
+    },
+    "genuino_v2": {
+      "n": 9,
+      "aceptados": 4,
+      "tasa_aceptacion": 0.4444444444444444,
+      "decisiones": {
+        "denegado": 5,
+        "concedido": 4
+      },
+      "motivos_rechazo": {
+        "La voz no parece salir de la persona que está delante": 3,
+        "No se ha superado la prueba de vida": 2
+      },
+      "cara_media": 0.776711111111111,
+      "voz_media": 0.6943857142857143,
+      "t_analisis": {
+        "50": 4.546,
+        "90": 4.92292,
+        "99": 5.179672
+      },
+      "t_total": {
+        "50": 17.9837,
+        "90": 18.42566,
+        "99": 18.486715999999998
+      },
+      "fps": 8.537944444444443
+    },
+    "genuino_v3": {
+      "n": 10,
+      "aceptados": 8,
+      "tasa_aceptacion": 0.8,
+      "decisiones": {
+        "concedido": 8,
+        "denegado": 2
+      },
+      "motivos_rechazo": {
+        "No se ha superado la prueba de vida": 2
+      },
+      "cara_media": 0.8082699999999999,
+      "voz_media": 0.6496,
+      "t_analisis": {
+        "50": 4.86755,
+        "90": 5.5246699999999995,
+        "99": 5.553587
+      },
+      "t_total": {
+        "50": 17.98975,
+        "90": 19.25581,
+        "99": 19.749991
+      },
+      "fps": 9.10712
+    },
+    "impostor": {
+      "n": 6,
+      "aceptados": 0,
+      "tasa_aceptacion": 0.0,
+      "decisiones": {
+        "denegado": 6
+      },
+      "motivos_rechazo": {
+        "Ni la cara ni la voz coinciden con el usuario": 5,
+        "No se ha superado la prueba de vida": 1
+      },
+      "cara_media": 0.12281666666666667,
+      "voz_media": 0.22442,
+      "t_analisis": {
+        "50": 5.4056999999999995,
+        "90": 5.76005,
+        "99": 5.8533349999999995
+      },
+      "t_total": {
+        "50": 18.7616,
+        "90": 19.3718,
+        "99": 19.54226
+      },
+      "fps": 9.637266666666667
+    },
+    "video": {
+      "n": 5,
+      "aceptados": 0,
+      "tasa_aceptacion": 0.0,
+      "decisiones": {
+        "denegado": 5
+      },
+      "motivos_rechazo": {
+        "No se ha superado la prueba de vida": 5
+      },
+      "cara_media": 0.68944,
+      "voz_media": NaN,
+      "t_analisis": {
+        "50": 0.0391,
+        "90": 0.05188,
+        "99": 0.052888
+      },
+      "t_total": {
+        "50": 6.377000000000001,
+        "90": 6.41366,
+        "99": 6.421796
+      },
+      "fps": 9.54778
+    }
+  },
+  "umbral_cara": {
+    "eer": 0.0,
+    "umbral_eer": 0.1321,
+    "umbral_actual": 0.363,
+    "frr": 0.0,
+    "far": 0.0,
+    "n_genuino": 11,
+    "n_impostor": 6
+  },
+  "umbral_voz": {
+    "eer": 0.25,
+    "umbral_eer": 0.3119,
+    "umbral_actual": 0.45,
+    "frr": 0.4,
+    "far": 0.0,
+    "n_genuino": 10,
+    "n_impostor": 5
+  }
+}
